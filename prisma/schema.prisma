@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Audit {
+  id            String   @id @default(uuid())
+  email         String?
+  company       String?
+  role          String?
+  teamSize      Int
+  useCase       String
+  totalSpend    Float
+  totalSavings  Float
+  summary       String
+  createdAt     DateTime @default(now())
+
+  tools Tool[]
+}
+
+model Tool {
+  id              String  @id @default(uuid())
+  auditId         String
+  name            String
+  plan            String
+  monthlySpend    Float
+  seats           Int
+  recommendation  String
+  savings         Float
+
+  audit Audit @relation(fields: [auditId], references: [id])
+}
