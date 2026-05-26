@@ -1,7 +1,11 @@
-export default function HomePage() {
+export default function Home() {
   return (
-    <main>
-      <h1>AI Spend Audit</h1>
-    </main>
+    <div className="min-h-screen bg-black text-white flex items-center justify-center">
+
+      <h1 className="text-6xl font-bold">
+        AI Spend Audit
+      </h1>
+
+    </div>
   );
 }
